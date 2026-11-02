@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme {
+  /* М'який білий (кремовий) */
+  --color-cream: #f8f3ec;
+  --color-paper: #fffdfa;
+  --color-line: #e6dacb;
+
+  /* Шоколадна палітра */
+  --color-choco-50: #f7f1ec;
+  --color-choco-100: #ece0d6;
+  --color-choco-200: #dcc7b4;
+  --color-choco-300: #c3a38a;
+  --color-choco-400: #a77d5e;
+  --color-choco-500: #8b5e3c;
+  --color-choco-600: #744d31;
+  --color-choco-700: #5d3d27;
+  --color-choco-800: #442c1c;
+  --color-choco-900: #2e1d12;
+
+  /* Службові кольори станів */
+  --color-ok: #4f7a4a;
+  --color-alarm: #b23a2b;
+}
+
+:root {
+  --background: #f8f3ec;
+  --foreground: #2e1d12;
+}
+
+body {
+  /* Встановлення змінних CSS для body */
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
