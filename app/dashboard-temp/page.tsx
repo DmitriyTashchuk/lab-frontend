@@ -11,7 +11,8 @@ import {
     ReferenceLine,
 } from "recharts";
 import { useSensorData } from "@/lib/useSensorData";
-
+import { useAlerts } from "@/lib/useAlerts";
+import AlertsList from "@/components/AlertsList";
 function formatTime(timestamp: string): string {
     return new Date(timestamp).toLocaleTimeString("uk-UA");
 }
@@ -26,6 +27,7 @@ function Notice({ text }: { text: string }) {
 
 export default function DashboardTemp() {
     const { records, loading, error } = useSensorData("temp-sensors");
+    const alerts = useAlerts("temp-sensors/alerts");
     const [minLimit, setMinLimit] = useState<number>(2);
     const [maxLimit, setMaxLimit] = useState<number>(8);
 
@@ -66,6 +68,8 @@ export default function DashboardTemp() {
             <h1 className="text-2xl font-semibold text-choco-800 mb-6">
                 Температура в камері
             </h1>
+
+            <AlertsList alerts={alerts} />
 
             <div className="grid gap-6 lg:grid-cols-3">
                 <div className="lg:col-span-2 bg-paper border border-line p-6 rounded-2xl shadow-sm">
